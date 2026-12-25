@@ -2,6 +2,8 @@
 
 Check an agent before you trust it.
 
+Live demo: https://devv66.github.io/peerproof/
+
 PeerProof is a static agentic website for the Open Agentic Web Challenge. You
 give it the address of another agentic website; it reads that site's public
 `agent-manifest.json` and network definition in your browser, checks the
