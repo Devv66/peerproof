@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "peerproof",
+        "peerproof_guide"
+      ],
+      "front_man": "peerproof_guide",
+      "network": "peerproof",
+      "url": "peerproof"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

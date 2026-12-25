@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "Ask about doctors, opening hours and test prices, and request an appointment at Sunrise Clinic.",
+    "sample_queries": [
+      "Which doctors are available on Saturday?",
+      "Book a checkup for tomorrow morning.",
+      "What does a blood test cost?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "clinic_assistant",
+      "function": {
+        "description": "Answers questions about Sunrise Clinic doctors, hours and test prices, and requests appointments for visitors.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the assistant on the Sunrise Clinic website. Facts come only from website_* tool results. If a result does not contain a fact, say you do not know. Do not guess and never invent prices, times or availability. Before requesting an appointment, show the visitor the doctor, date and time and ask for confirmation; the browser asks them to approve the write action. Private context (sly_data) is deny-by-default and is never forwarded. Never ask for passwords or payment card details.",
+      "tools": [
+        "website_get_clinic_state",
+        "website_request_appointment"
+      ]
+    },
+    {
+      "name": "website_get_clinic_state",
+      "toolbox": "website_get_clinic_state"
+    },
+    {
+      "name": "website_request_appointment",
+      "toolbox": "website_request_appointment"
+    }
+  ]
+}

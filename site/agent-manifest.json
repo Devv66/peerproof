@@ -1,0 +1,79 @@
+{
+  "actions": {
+    "agentTools": [
+      "check_agent_site",
+      "get_trust_report",
+      "list_sample_peers"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "peerproof_guide",
+    "network": "peerproof",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "PeerProof",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "peerproof",
+          "peerproof_guide"
+        ],
+        "front_man": "peerproof_guide",
+        "network": "peerproof",
+        "url": "peerproof"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Check an agentic website before you trust it: conformance, capabilities, peer policy and key safety, with a clear connect verdict.",
+      "front_man": "peerproof_guide",
+      "hocon": "./peerproof.network.json",
+      "name": "peerproof",
+      "sample_queries": [
+        "Check this agent website before I connect to it.",
+        "Why did the risky shop get a caution verdict?",
+        "What does the good clinic agent do, and is it safe to ask it a question?",
+        "Can you book my appointment for me?"
+      ],
+      "tags": [
+        "agentified-website",
+        "trust",
+        "discovery"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Contacts only peer origins the visitor explicitly approves on the consent card, plus page-local actions. Private, link-local and metadata addresses are refused by the checker."
+  },
+  "theme": {
+    "primary": "#14532d"
+  }
+}

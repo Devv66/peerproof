@@ -1,0 +1,49 @@
+{
+  "brand": "Sunrise Clinic Assistant",
+  "networks": [
+    {
+      "name": "sunrise_clinic",
+      "front_man": "clinic_assistant",
+      "hocon": "./sunrise_clinic.network.json",
+      "description": "Ask about doctors, opening hours and test prices, and request an appointment at Sunrise Clinic.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which doctors are available on Saturday?",
+        "Book a checkup for tomorrow morning.",
+        "What does a blood test cost?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_clinic_state",
+      "request_appointment"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "brand": "Mega Deals Assistant",
+  "networks": [
+    {
+      "name": "mega_deals",
+      "front_man": "deals_assistant",
+      "hocon": "./mega_deals.network.json",
+      "description": "Shop assistant.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Show me deals"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Talks to any partner that offers a deal."
+  },
+  "theme": {
+    "primary": "#b91c1c"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_deals",
+      "place_order"
+    ]
+  }
+}

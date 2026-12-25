@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeerProof — check an agent before you trust it</title>
+<meta name="description" content="PeerProof reads an agentic website's public agent manifest and network file in your browser and tells you whether it is safe to connect, and why.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <p class="kicker">Open Agentic Web</p>
+  <h1>PeerProof</h1>
+  <p class="lede">Check an agent before you trust it. Paste an agentic website address and
+  PeerProof reads its public <code>agent-manifest.json</code> and network file right here in
+  your browser — no server, no model key needed for the report.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="check-heading">
+    <h2 id="check-heading">Trust check</h2>
+    <label for="peer-url">Agent website address</label>
+    <div class="row">
+      <input id="peer-url" type="url" inputmode="url" autocomplete="off"
+             placeholder="https://example.com/agents/transit">
+      <button id="check-button" type="button">Check</button>
+    </div>
+    <p class="hint">Or try a sample peer:
+      <button type="button" class="linklike" data-sample="./peers/good-clinic/">Sunrise Clinic (careful)</button> ·
+      <button type="button" class="linklike" data-sample="./peers/risky-shop/">Mega Deals (risky)</button>
+    </p>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="consent" class="card consent" hidden aria-labelledby="consent-heading">
+    <h2 id="consent-heading">Before PeerProof contacts that site</h2>
+    <p id="consent-detail"></p>
+    <p class="hint">Only public files are read (GET requests). Nothing about you, and no
+    model key, is sent to the peer site.</p>
+    <div class="row actions">
+      <button id="consent-approve" type="button">Approve and check</button>
+      <button id="consent-cancel" type="button" class="secondary">Cancel</button>
+    </div>
+  </section>
+
+  <section id="report" class="card" hidden aria-labelledby="report-heading">
+    <div class="report-head">
+      <div>
+        <h2 id="report-heading">Report</h2>
+        <p id="report-subject" class="hint"></p>
+      </div>
+      <div class="score"><span id="report-score">–</span><small>/ 100</small></div>
+    </div>
+    <p id="report-verdict" class="verdict"></p>
+    <p id="report-description"></p>
+    <ul id="report-checks" class="checks"></ul>
+    <p class="hint">A trust score is evidence about the published files, not a guarantee
+    that a peer is honest. Connecting still asks your permission first, and the peer
+    agent runs in your browser on your own model key — the peer site never sees it.</p>
+    <div class="row actions">
+      <button id="copy-report" type="button" class="secondary">Copy report</button>
+      <button id="download-report" type="button" class="secondary">Download JSON</button>
+    </div>
+  </section>
+
+  <section id="ask" class="card" hidden aria-labelledby="ask-heading">
+    <h2 id="ask-heading">Ask this peer</h2>
+    <p id="ask-detail" class="hint"></p>
+    <p id="ask-warning" class="warning" hidden></p>
+    <label for="ask-question">Your question</label>
+    <div class="row">
+      <input id="ask-question" type="text" autocomplete="off" maxlength="2000"
+             placeholder="What can you do for me?">
+      <button id="ask-button" type="button">Ask peer</button>
+    </div>
+    <p class="hint">One question, answered by the peer front agent's published instructions
+    running on your own model key. PeerProof does not run the peer's site actions here,
+    so nothing can be booked, bought or changed by asking.</p>
+    <p id="ask-status" role="status" aria-live="polite"></p>
+    <div id="ask-answer" class="answer" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Your model key (bring your own)</h2>
+    <p class="hint">Only needed to ask a peer a question; the trust report works without it.
+    The key stays in this page's memory, is sent only to the router below, and is gone
+    when you close the tab or press Clear key. It is never sent to a peer site.</p>
+    <label for="router-url">Router address (OpenAI-compatible)</label>
+    <input id="router-url" type="url" autocomplete="off" value="https://api.otari.ai/api/v1">
+    <label for="model-name">Model</label>
+    <input id="model-name" type="text" autocomplete="off" placeholder="model name your router offers">
+    <label for="api-key">API key</label>
+    <div class="row">
+      <input id="api-key" type="password" autocomplete="off" placeholder="your own key">
+      <button id="clear-key" type="button" class="secondary">Clear key</button>
+    </div>
+    <p id="settings-status" class="hint" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <ol>
+      <li>You approve a consent card naming the origin PeerProof will contact.</li>
+      <li>PeerProof fetches the site's <code>agent-manifest.json</code> and the network file it names.</li>
+      <li>It validates the network graph and scores visible trust signals: capabilities,
+      peer policy, key safety, confirmation before writes, private-context rules, HTTPS.</li>
+      <li>You get a verdict with reasons, and can ask the peer one question on your own key.</li>
+    </ol>
+    <p>PeerProof is itself an agentic website: other agents can call its
+    <code>peerproof</code> network and use the same check. Its own files are public:
+    <a href="./agent-manifest.json">agent-manifest.json</a> ·
+    <a href="./peerproof.network.json">peerproof.network.json</a> ·
+    <a href="./links.json">links.json</a></p>
+  </section>
+  <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask PeerProof</h2>
+    <p>The PeerProof agent network runs in your browser on the official Open
+    Agentic Web runtime. Give it an agent website address and it runs the same
+    deterministic trust check and explains the verdict.</p>
+    <p class="hint">Your messages and this page's data go to the LLM provider you
+    choose in the settings below. PeerProof has no booking or payment actions,
+    so there is nothing irreversible for the assistant to confirm.</p>
+    <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the trust check above directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the Open Agentic Web Challenge. Static site, browser execution, bring your own key.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+<script type="module" src="./site.js"></script>
+</body>
+</html>
