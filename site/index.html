@@ -34,8 +34,8 @@
       no server, and no model key needed for the report.</p>
       <div class="hero-stats">
         <div><strong>0</strong><span>servers involved in the trust report</span></div>
-        <div><strong>/100</strong><span>evidence score with a reason for every check</span></div>
-        <div><strong>2</strong><span>sample peers to try, one careful, one risky</span></div>
+        <div><strong data-count="100" data-prefix="/">/100</strong><span>evidence score with a reason for every check</span></div>
+        <div><strong data-count="2">2</strong><span>sample peers to try, one careful, one risky</span></div>
         <div><strong>BYOK</strong><span>your key stays in this tab, never sent to a peer</span></div>
       </div>
     </div>
@@ -79,6 +79,7 @@
       </div>
       <div class="score"><span id="report-score">–</span><small>/ 100</small></div>
     </div>
+    <div class="score-bar" aria-hidden="true"><span id="score-bar-fill"></span></div>
     <p id="report-verdict" class="verdict"></p>
     <p id="report-description"></p>
     <ul id="report-checks" class="checks"></ul>
@@ -180,5 +181,6 @@
 
 <script type="module" src="./app.js"></script>
 <script type="module" src="./site.js"></script>
+<script type="module" src="./motion.js"></script>
 </body>
 </html>

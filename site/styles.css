@@ -291,3 +291,98 @@ footer{
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
+
+/* Motion polish. Transform/opacity only, butter easing throughout.
+   Load reveals use fill-mode backwards so finished animations never
+   override the pointer tilt/parallax inline transforms. Scroll reveals
+   only hide content when motion.js has run (html.js-motion), so the page
+   is fully visible with JS off or failed. */
+@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-in{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pop-in{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dot-pulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}100%{transform:scale(1);opacity:1}}
+
+.topbar{transition:box-shadow .45s var(--ease)}
+.topbar.scrolled{box-shadow:0 8px 28px -18px rgba(16,24,40,.28)}
+.brand-mark{transition:transform .5s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+.pill .dot{animation:dot-pulse 2.6s var(--ease) infinite}
+nav a{position:relative}
+nav a::after{
+  content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .45s var(--ease);
+}
+nav a:hover::after{transform:scaleX(1)}
+
+.hero-copy>*{animation:rise-in .95s var(--ease) backwards}
+.hero-copy>*:nth-child(2){animation-delay:.09s}
+.hero-copy>*:nth-child(3){animation-delay:.18s}
+.hero-copy>*:nth-child(4){animation-delay:.27s}
+.hero-stats>div{animation:rise-in .9s var(--ease) backwards}
+.hero-stats>div:nth-child(1){animation-delay:.34s}
+.hero-stats>div:nth-child(2){animation-delay:.42s}
+.hero-stats>div:nth-child(3){animation-delay:.5s}
+.hero-stats>div:nth-child(4){animation-delay:.58s}
+.check-card{animation:card-in 1.05s var(--ease) .16s backwards}
+.topbar-inner{animation:rise-in .8s var(--ease) backwards}
+
+.js-motion .reveal{
+  opacity:0;transform:translateY(26px);will-change:opacity,transform;
+  transition:opacity .9s var(--ease),transform .9s var(--ease);
+  transition-delay:calc(var(--i,0)*90ms);
+}
+.js-motion .reveal.in{opacity:1;transform:translateY(0)}
+.js-motion .reveal.done{will-change:auto;transition-delay:0s}
+.js-motion .steps li.reveal.done{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tilting{will-change:transform;transition:box-shadow .45s var(--ease)!important}
+
+.steps li{position:relative;overflow:hidden}
+.steps li::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease);
+}
+.steps li:hover::before{transform:scaleX(1)}
+.step-num{display:inline-block;transition:transform .45s var(--ease)}
+.steps li:hover .step-num{transform:translateY(-2px) scale(1.12)}
+
+button{transition:transform .35s var(--ease),background .25s var(--ease),border-color .25s var(--ease),box-shadow .35s var(--ease)}
+button:hover:not(:disabled){box-shadow:0 10px 22px -12px rgba(53,56,205,.55)}
+button:active:not(:disabled){transform:translateY(0) scale(.965)}
+.linklike{transition:color .25s var(--ease),text-underline-offset .35s var(--ease)}
+.linklike:hover:not(:disabled){text-underline-offset:6px}
+#agent-app button{transition:none}
+#agent-app button:hover:not(:disabled){box-shadow:none}
+#agent-app button:active:not(:disabled){transform:none}
+
+.pop{animation:pop-in .7s var(--ease) backwards}
+.report.pop .checks li{animation:rise-in .7s var(--ease) backwards}
+.report.pop .checks li:nth-child(1){animation-delay:.10s}
+.report.pop .checks li:nth-child(2){animation-delay:.17s}
+.report.pop .checks li:nth-child(3){animation-delay:.24s}
+.report.pop .checks li:nth-child(4){animation-delay:.31s}
+.report.pop .checks li:nth-child(5){animation-delay:.38s}
+.report.pop .checks li:nth-child(6){animation-delay:.45s}
+.report.pop .checks li:nth-child(7){animation-delay:.52s}
+.report.pop .checks li:nth-child(8){animation-delay:.59s}
+.score-bar{
+  height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:18px;
+}
+.score-bar span{
+  display:block;height:100%;border-radius:999px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;will-change:transform;
+  transition:transform 1.2s var(--ease);
+}
+.score-bar span.connect{background:var(--pass)}
+.score-bar span.caution{background:var(--warn)}
+.score-bar span.do-not-connect{background:var(--fail)}
+
+@media(max-width:760px){
+  .js-motion .reveal{transform:translateY(14px);transition-duration:.65s}
+  .hero-copy>*,.check-card{animation-duration:.7s}
+}
+@media(prefers-reduced-motion:reduce){
+  .pill .dot{animation:none}
+  .js-motion .reveal{opacity:1;transform:none}
+}
+.checks .tag{align-self:start}
