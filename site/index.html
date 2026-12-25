@@ -8,31 +8,58 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<header>
-  <p class="kicker">Open Agentic Web</p>
-  <h1>PeerProof</h1>
-  <p class="lede">Check an agent before you trust it. Paste an agentic website address and
-  PeerProof reads its public <code>agent-manifest.json</code> and network file right here in
-  your browser — no server, no model key needed for the report.</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-text"><strong>PeerProof</strong><small>Agent trust check</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#check-heading">Trust check</a>
+      <a href="#how-heading">How it works</a>
+      <a href="#settings-heading">Your key</a>
+      <a href="#assistant-heading">Assistant</a>
+    </nav>
+    <span class="pill"><span class="dot" aria-hidden="true"></span>Runs in your browser</span>
+  </div>
 </header>
 
-<main>
-  <section class="card" aria-labelledby="check-heading">
-    <h2 id="check-heading">Trust check</h2>
-    <label for="peer-url">Agent website address</label>
-    <div class="row">
-      <input id="peer-url" type="url" inputmode="url" autocomplete="off"
-             placeholder="https://example.com/agents/transit">
-      <button id="check-button" type="button">Check</button>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Open Agentic Web · Trust, verified</p>
+      <h1>Check an agent <span class="accent">before you trust it.</span></h1>
+      <p class="lede">Paste an agentic website address and PeerProof reads its public
+      <code>agent-manifest.json</code> and network file right here in your browser —
+      no server, and no model key needed for the report.</p>
+      <div class="hero-stats">
+        <div><strong>0</strong><span>servers involved in the trust report</span></div>
+        <div><strong>/100</strong><span>evidence score with a reason for every check</span></div>
+        <div><strong>2</strong><span>sample peers to try, one careful, one risky</span></div>
+        <div><strong>BYOK</strong><span>your key stays in this tab, never sent to a peer</span></div>
+      </div>
     </div>
-    <p class="hint">Or try a sample peer:
-      <button type="button" class="linklike" data-sample="./peers/good-clinic/">Sunrise Clinic (careful)</button> ·
-      <button type="button" class="linklike" data-sample="./peers/risky-shop/">Mega Deals (risky)</button>
-    </p>
-    <p id="status" role="status" aria-live="polite"></p>
+
+    <section class="card check-card" aria-labelledby="check-heading">
+      <p class="card-label">Trust check</p>
+      <h2 id="check-heading">Whose agent are you about to connect to?</h2>
+      <label for="peer-url">Agent website address</label>
+      <div class="row">
+        <input id="peer-url" type="url" inputmode="url" autocomplete="off"
+               placeholder="https://example.com/agents/transit">
+        <button id="check-button" type="button">Check</button>
+      </div>
+      <p class="hint">Or try a sample peer:
+        <button type="button" class="linklike" data-sample="./peers/good-clinic/">Sunrise Clinic (careful)</button> ·
+        <button type="button" class="linklike" data-sample="./peers/risky-shop/">Mega Deals (risky)</button>
+      </p>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="check-foot">Nothing is contacted until you approve a consent card naming the exact origin.</p>
+    </section>
   </section>
 
   <section id="consent" class="card consent" hidden aria-labelledby="consent-heading">
+    <p class="card-label">Consent first</p>
     <h2 id="consent-heading">Before PeerProof contacts that site</h2>
     <p id="consent-detail"></p>
     <p class="hint">Only public files are read (GET requests). Nothing about you, and no
@@ -43,9 +70,10 @@
     </div>
   </section>
 
-  <section id="report" class="card" hidden aria-labelledby="report-heading">
+  <section id="report" class="card report" hidden aria-labelledby="report-heading">
     <div class="report-head">
       <div>
+        <p class="card-label">Trust report</p>
         <h2 id="report-heading">Report</h2>
         <p id="report-subject" class="hint"></p>
       </div>
@@ -64,6 +92,7 @@
   </section>
 
   <section id="ask" class="card" hidden aria-labelledby="ask-heading">
+    <p class="card-label">One question</p>
     <h2 id="ask-heading">Ask this peer</h2>
     <p id="ask-detail" class="hint"></p>
     <p id="ask-warning" class="warning" hidden></p>
@@ -80,15 +109,41 @@
     <div id="ask-answer" class="answer" hidden></div>
   </section>
 
+  <section class="section" aria-labelledby="how-heading">
+    <div class="sec-head">
+      <p class="eyebrow">01 — Method</p>
+      <h2 id="how-heading">How it works</h2>
+      <p class="hint">Deterministic checks on published files. No model opinion, no server-side scoring.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">01</span><h3>You approve first</h3><p>A consent card names the exact origin PeerProof will contact, before anything is fetched.</p></li>
+      <li><span class="step-num">02</span><h3>Public files are read</h3><p>PeerProof fetches the site's <code>agent-manifest.json</code> and the network file it names.</p></li>
+      <li><span class="step-num">03</span><h3>Trust signals are scored</h3><p>The network graph is validated and visible signals scored: capabilities, peer policy, key safety, confirmation before writes, private-context rules, HTTPS.</p></li>
+      <li><span class="step-num">04</span><h3>You decide, with reasons</h3><p>A verdict with evidence for every check — and the option to ask the peer one question on your own key.</p></li>
+    </ol>
+    <p class="own-files">PeerProof is itself an agentic website: other agents can call its
+    <code>peerproof</code> network and use the same check. Its own files are public:
+    <a href="./agent-manifest.json">agent-manifest.json</a> ·
+    <a href="./peerproof.network.json">peerproof.network.json</a> ·
+    <a href="./links.json">links.json</a></p>
+  </section>
+
   <section class="card" aria-labelledby="settings-heading">
-    <h2 id="settings-heading">Your model key (bring your own)</h2>
+    <p class="card-label">Bring your own key</p>
+    <h2 id="settings-heading">Your model key</h2>
     <p class="hint">Only needed to ask a peer a question; the trust report works without it.
     The key stays in this page's memory, is sent only to the router below, and is gone
     when you close the tab or press Clear key. It is never sent to a peer site.</p>
-    <label for="router-url">Router address (OpenAI-compatible)</label>
-    <input id="router-url" type="url" autocomplete="off" value="https://api.otari.ai/api/v1">
-    <label for="model-name">Model</label>
-    <input id="model-name" type="text" autocomplete="off" placeholder="model name your router offers">
+    <div class="settings-grid">
+      <div>
+        <label for="router-url">Router address (OpenAI-compatible)</label>
+        <input id="router-url" type="url" autocomplete="off" value="https://api.otari.ai/api/v1">
+      </div>
+      <div>
+        <label for="model-name">Model</label>
+        <input id="model-name" type="text" autocomplete="off" placeholder="model name your router offers">
+      </div>
+    </div>
     <label for="api-key">API key</label>
     <div class="row">
       <input id="api-key" type="password" autocomplete="off" placeholder="your own key">
@@ -97,22 +152,8 @@
     <p id="settings-status" class="hint" role="status" aria-live="polite"></p>
   </section>
 
-  <section class="card" aria-labelledby="how-heading">
-    <h2 id="how-heading">How it works</h2>
-    <ol>
-      <li>You approve a consent card naming the origin PeerProof will contact.</li>
-      <li>PeerProof fetches the site's <code>agent-manifest.json</code> and the network file it names.</li>
-      <li>It validates the network graph and scores visible trust signals: capabilities,
-      peer policy, key safety, confirmation before writes, private-context rules, HTTPS.</li>
-      <li>You get a verdict with reasons, and can ask the peer one question on your own key.</li>
-    </ol>
-    <p>PeerProof is itself an agentic website: other agents can call its
-    <code>peerproof</code> network and use the same check. Its own files are public:
-    <a href="./agent-manifest.json">agent-manifest.json</a> ·
-    <a href="./peerproof.network.json">peerproof.network.json</a> ·
-    <a href="./links.json">links.json</a></p>
-  </section>
   <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+    <p class="card-label">Assistant</p>
     <h2 id="assistant-heading">Ask PeerProof</h2>
     <p>The PeerProof agent network runs in your browser on the official Open
     Agentic Web runtime. Give it an agent website address and it runs the same
@@ -132,8 +173,9 @@
   </section>
 </main>
 
-<footer>
-  <p>Built for the Open Agentic Web Challenge. Static site, browser execution, bring your own key.</p>
+<footer class="wrap">
+  <span>PeerProof — check an agent before you trust it.</span>
+  <span>Built for the Open Agentic Web Challenge. Static site, browser execution, bring your own key.</span>
 </footer>
 
 <script type="module" src="./app.js"></script>
